@@ -1,0 +1,54 @@
+{
+  "data_file": "org_attack_history.csv",
+  "saved_model_artifacts": [
+    "drosophila_mushroom_body.pt",
+    "random_forest_baseline.joblib"
+  ],
+  "split": {
+    "method": "chronological by distinct event_date",
+    "train_fraction_target": 0.8,
+    "train_rows": 2270,
+    "validation_rows": 777,
+    "validation_start": "2026-03-02",
+    "test_rows": 493,
+    "train_end": "2026-06-20",
+    "test_start": "2026-07-21"
+  },
+  "input_features": [
+    "days_since_last_seen",
+    "attack_frequency",
+    "cwe_category",
+    "epss",
+    "epss_percentile",
+    "simulation"
+  ],
+  "identifier_and_timestamp_columns_dropped": [
+    "cve_id",
+    "event_date"
+  ],
+  "target": "re_exploited_30d",
+  "test_positive_rate": 0.23935091277890466,
+  "models": {
+    "DrosophilaMushroomBody": {
+      "f1": 0.6143790849673203,
+      "roc_auc": 0.8223954802259887
+    },
+    "RandomForest": {
+      "f1": 0.3961352657004831,
+      "roc_auc": 0.7935819209039547
+    }
+  },
+  "architecture": {
+    "projection": "fixed binary random matrix",
+    "hidden_expansion": 20,
+    "projection_density": 0.1,
+    "wta_fraction": 0.05,
+    "activation": "strict top-k WTA; no ReLU",
+    "trainable_output": "slow persistent MBON plus fast decaying residual lobe",
+    "fast_memory_time_constant_days": 7,
+    "slow_memory_target_days": 30,
+    "loss": "BCEWithLogitsLoss",
+    "epochs": 120,
+    "device": "cpu"
+  }
+}

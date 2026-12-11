@@ -1,0 +1,62 @@
+{
+  "calibration": {
+    "Sparse Fruit Fly": {
+      "threshold": 0.45022401213645935,
+      "validation_f1": 0.7404580152671756,
+      "test_f1": 0.6148867313915858,
+      "test_precision": 0.4973821989528796,
+      "test_recall": 0.8050847457627118,
+      "test_roc_auc": 0.8223954802259887
+    },
+    "Random Forest": {
+      "threshold": 0.17622198340357087,
+      "validation_f1": 0.7594070695553021,
+      "test_f1": 0.5974683544303797,
+      "test_precision": 0.4259927797833935,
+      "test_recall": 1.0,
+      "test_roc_auc": 0.7935819209039547
+    }
+  },
+  "pgd": {
+    "epsilons": [
+      0.05,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "Sparse Fruit Fly": [
+      0.7542372881355932,
+      0.7372881355932204,
+      0.6864406779661016,
+      0.6440677966101694,
+      0.6271186440677966
+    ],
+    "Random Forest transfer": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "poisoning": {
+    "poison_fraction": 0.05,
+    "poisoned_rows": 114,
+    "fit_rows": 2270,
+    "Sparse Fruit Fly": {
+      "clean_roc_auc": 0.8223954802259887,
+      "poisoned_roc_auc": 0.7933785310734464
+    },
+    "Random Forest": {
+      "clean_roc_auc": 0.7935819209039547,
+      "poisoned_roc_auc": 0.7667118644067796
+    }
+  },
+  "holdout": {
+    "rows": 493,
+    "positive_rows": 118,
+    "start": "2026-07-21",
+    "end": "2026-11-09"
+  }
+}
